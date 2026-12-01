@@ -1,296 +1,270 @@
 # Family Hub
 
-**Hub central de gestão familiar** — um aplicativo desktop que unifica finanças, tarefas, documentos, calendário, cardápio, pets e mais, tudo sincronizado em tempo real entre múltiplos computadores.
+🇺🇸 English · 🇧🇷 [Leia em português](README.pt-BR.md)
+
+**A central hub for family management**: a desktop app that brings together finance, tasks, documents, calendar,
+weekly meals, pets and more, all synced in real time across multiple computers.
 
 <div align="center">
-  <img src="public/favicon.svg" alt="Logo Family Hub" width="96"/>
+  <img src="public/favicon.svg" alt="Family Hub logo" width="96"/>
   <br/><br/>
-  <strong>v0.4.0</strong> &nbsp;|&nbsp; Windows Desktop &nbsp;|&nbsp; Tauri v2 + React 19
+  <strong>v0.4.0</strong> &nbsp;|&nbsp; Windows desktop &nbsp;|&nbsp; Tauri v2 + React 19 + Supabase
 </div>
 
+> The app interface is in Brazilian Portuguese.
+
+## Highlights
+
+- **Real-time sync** between computers through Supabase Realtime: every Zustand store loads, subscribes and updates
+  itself on INSERT/UPDATE/DELETE.
+- **Native auto-update** with the Tauri Updater: signed installers, a progress toast and silent install.
+- **Release pipeline on GitHub Actions**: build, sign, upload to Supabase Storage, publish `latest.json` and create a
+  GitHub Release from a single tag.
+- **Offline-friendly documents**: uploads to Supabase Storage with a local IndexedDB cache.
+- **Tested** with Vitest and Testing Library.
+
 ---
 
-## Funcionalidades
+## Features
 
 ### Dashboard
-Painel central com widgets de clima, calendário, notícias (RSS), resumo de tarefas pendentes, finanças e atalhos rápidos. Adaptável por workspace (Isis, Angélica, Visão Geral).
+Central panel with widgets for weather, calendar, news (RSS), pending tasks, finance and shortcuts. Adapts to the
+active workspace (per family member or an overview).
 
-### Tarefas & Compras
-Quadro Kanban com drag-and-drop, lista de compras integrada com categorias/prioridades e metas com milestones.
+### Tasks & Shopping
+Kanban board with drag and drop, a shopping list with categories and priorities, and goals with milestones.
 
-### Finanças Familiares
-Gestão financeira completa com separadores **Plano** e **Crédito**: entradas mensais, gastos fixos, créditos/parcelamentos, dívidas individuais e termômetro financeiro mensal.
+### Family finance
+Full money management with **Plan** and **Credit** tabs: monthly income, fixed expenses, credit and installments,
+individual debts and a monthly financial thermometer.
 
-### Documentos
-Repositório seguro de documentos organizados por categoria (identidade, comprovantes, contratos, etc.) com upload para Supabase Storage e cache local via IndexedDB.
+### Documents
+Secure document storage organized by category (IDs, receipts, contracts, etc.) with upload to Supabase Storage and a
+local IndexedDB cache.
 
-### Calendário
-Calendário com eventos e comentários por dia, suporte a múltiplos autores (Isis, Angélica, Família).
+### Calendar
+Calendar with events and per-day comments, supporting multiple authors.
 
-### Cardápio Semanal
-Planejamento de refeições da semana com tipos (almoço/jantar), custos e organização por dia.
+### Weekly meal plan
+Weekly meal planning by type (lunch/dinner), with costs and day-by-day organization.
 
 ### Pets
-Cadastro de animais de estimação com controle de vacinas e histórico médico completo.
+Pet records with vaccination tracking and full medical history.
 
-### Configurações
-Gerenciamento de conexão Supabase, workspace ativo e preferências do sistema.
+### Settings
+Supabase connection, active workspace and system preferences.
 
-### Atualização Automática
-Sistema de auto-update nativo via Tauri Updater — quando uma nova versão é publicada, o app exibe um toast de notificação com barra de progresso para download e instalação automática.
+### Auto-update
+Native auto-update through the Tauri Updater: when a new version is published, the app shows a toast with a progress
+bar to download and install it automatically.
 
 ---
 
-## Stack Tecnológica
+## Tech stack
 
-| Camada | Tecnologia |
+| Layer | Technology |
 |--------|-----------|
-| **Desktop Runtime** | [Tauri v2](https://v2.tauri.app/) (Rust) |
-| **Frontend** | [React 19](https://react.dev/) + TypeScript |
-| **Build Tool** | [Vite 7](https://vitejs.dev/) |
-| **Estilização** | [Tailwind CSS 4](https://tailwindcss.com/) + CSS Variables |
-| **Estado Global** | [Zustand 5](https://github.com/pmndrs/zustand) |
-| **Roteamento** | [React Router DOM 7](https://reactrouter.com/) |
-| **Backend** | [Supabase](https://supabase.com/) (PostgreSQL + Realtime + Storage) |
-| **Drag & Drop** | [@dnd-kit](https://dndkit.com/) |
-| **Ícones** | [Lucide React](https://lucide.dev/) |
-| **Testes** | [Vitest](https://vitest.dev/) + Testing Library |
+| **Desktop runtime** | [Tauri v2](https://v2.tauri.app/) (Rust) |
+| **Front-end** | [React 19](https://react.dev/) + TypeScript |
+| **Build tool** | [Vite 7](https://vitejs.dev/) |
+| **Styling** | [Tailwind CSS 4](https://tailwindcss.com/) + CSS variables |
+| **Global state** | [Zustand 5](https://github.com/pmndrs/zustand) |
+| **Routing** | [React Router DOM 7](https://reactrouter.com/) |
+| **Back-end** | [Supabase](https://supabase.com/) (PostgreSQL + Realtime + Storage) |
+| **Drag & drop** | [@dnd-kit](https://dndkit.com/) |
+| **Icons** | [Lucide React](https://lucide.dev/) |
+| **Tests** | [Vitest](https://vitest.dev/) + Testing Library |
 | **CI/CD** | GitHub Actions |
-| **Auto-Update** | Tauri Updater Plugin + Supabase Storage |
+| **Auto-update** | Tauri Updater plugin + Supabase Storage |
 
 ---
 
-## Pré-Requisitos
+## Prerequisites
 
 - [Node.js 20+](https://nodejs.org/)
-- [Rust](https://www.rust-lang.org/tools/install) (toolchain stable)
+- [Rust](https://www.rust-lang.org/tools/install) (stable toolchain)
 - Visual Studio C++ Build Tools (Windows)
-- [Supabase](https://supabase.com/) — projeto configurado
+- A configured [Supabase](https://supabase.com/) project
 
 ---
 
-## Instalação e Configuração
+## Installation and setup
 
-### 1. Clonar o repositório
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/seu-usuario/family-hub.git
-cd family-hub
+git clone https://github.com/isisalencastro/FamilyHub.git
+cd FamilyHub
 npm install
 ```
 
-### 2. Configurar variáveis de ambiente
+### 2. Environment variables
 
-Crie um arquivo `.env` na raiz do projeto:
+Create a `.env` file at the project root (see `.env.example`):
 
 ```env
-VITE_SUPABASE_URL=https://seu-projeto.supabase.co
-VITE_SUPABASE_ANON_KEY=sua-anon-key
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-key
 ```
 
-Encontre estas chaves em: **Supabase Dashboard > Settings > API**.
+Find these keys in **Supabase Dashboard > Settings > API**.
 
-### 3. Configurar o banco de dados
+### 3. Database
 
-Execute as migrações SQL no editor SQL do Supabase, na seguinte ordem:
+Run the SQL migrations in the Supabase SQL editor, in this order:
 
-1. `supabase/migration.sql` — tabelas base (tasks, transactions, documents, etc.)
-2. `supabase/migration_v2_sync.sql` — tabelas de sincronização (shopping, calendar, goals, pets, meals, family finance)
+1. `supabase/migration.sql`: base tables (tasks, transactions, documents, etc.)
+2. `supabase/migration_v2_sync.sql`: sync tables (shopping, calendar, goals, pets, meals, family finance)
 
-### 4. Executar em desenvolvimento
+### 4. Run in development
 
 ```bash
-# Frontend no navegador (porta 1420)
+# Front-end in the browser (port 1420)
 npm run dev
 
-# App desktop com hot-reload
+# Desktop app with hot reload
 npm run tauri dev
 ```
 
-### 5. Compilar para produção
+### 5. Production build
 
 ```bash
 npm run tauri build
 ```
 
-O instalador `.exe` será gerado em `src-tauri/target/release/bundle/nsis/`.
+The `.exe` installer is generated in `src-tauri/target/release/bundle/nsis/`.
 
 ---
 
-## Estrutura do Projeto
+## Project structure
 
 ```
-family-hub/
-├── .github/
-│   └── workflows/
-│       └── release.yml          # CI/CD: build + release automático
-├── public/                      # Assets estáticos
+FamilyHub/
+├── .github/workflows/release.yml   # CI/CD: automatic build and release
+├── public/                         # Static assets
 ├── src/
-│   ├── components/              # Componentes reutilizáveis
-│   │   ├── CalendarWidget.tsx
-│   │   ├── FinanceModal.tsx
-│   │   ├── NewsWidget.tsx
-│   │   ├── Sidebar.tsx
-│   │   ├── UpdateToast.tsx
-│   │   └── WeatherWidget.tsx
-│   ├── hooks/
-│   │   └── useFileUpload.ts
-│   ├── lib/                     # Serviços e utilitários
-│   │   ├── supabase.ts          # Cliente Supabase
-│   │   ├── docDatabase.ts       # IndexedDB (cache local)
-│   │   ├── notificationService.ts
-│   │   └── newsService.ts       # RSS feed parser
-│   ├── pages/                   # Páginas/rotas
-│   │   ├── Dashboard.tsx        # /
-│   │   ├── Tasks.tsx            # /tasks
-│   │   ├── Finance.tsx          # /finance
-│   │   ├── Docs.tsx             # /docs
-│   │   ├── CalendarView.tsx     # /calendar
-│   │   ├── MenusView.tsx        # /menus
-│   │   ├── Pets.tsx             # /pets
-│   │   ├── Settings.tsx         # /settings
-│   │   └── Shopping.tsx         # (componente usado em Tasks)
-│   ├── stores/                  # Estado global (Zustand)
-│   │   ├── taskStore.ts
-│   │   ├── financeStore.ts
-│   │   ├── familyFinanceStore.ts
-│   │   ├── shoppingStore.ts
-│   │   ├── calendarStore.ts
-│   │   ├── calendarCommentsStore.ts
-│   │   ├── goalStore.ts
-│   │   ├── petStore.ts
-│   │   ├── menuStore.ts
-│   │   ├── docStore.ts
-│   │   ├── updateStore.ts
-│   │   ├── workspaceStore.ts
-│   │   └── themeStore.ts
-│   ├── types/
-│   │   └── index.ts
-│   ├── App.tsx                  # Roteamento + bootstrap
+│   ├── components/                 # Reusable components (widgets, sidebar, update toast...)
+│   ├── hooks/useFileUpload.ts
+│   ├── lib/                        # Services: Supabase client, IndexedDB cache, notifications, RSS
+│   ├── pages/                      # Routes: Dashboard, Tasks, Finance, Docs, Calendar, Menus, Pets, Settings
+│   ├── stores/                     # Global state (Zustand), one store per domain
+│   ├── types/index.ts
+│   ├── App.tsx                     # Routing and bootstrap
 │   ├── main.tsx
-│   └── index.css                # Design system (CSS Variables)
+│   └── index.css                   # Design system (CSS variables)
 ├── src-tauri/
-│   ├── src/
-│   │   ├── lib.rs               # Comandos Rust (Ollama integration)
-│   │   └── main.rs
-│   ├── capabilities/
-│   │   └── default.json         # Permissões Tauri
-│   ├── icons/                   # Ícones do app
-│   ├── Cargo.toml               # Dependências Rust
-│   └── tauri.conf.json          # Configuração Tauri + Updater
+│   ├── src/lib.rs                  # Rust commands (Ollama integration)
+│   ├── capabilities/default.json   # Tauri permissions
+│   └── tauri.conf.json             # Tauri + Updater configuration
 ├── supabase/
-│   ├── migration.sql            # Migração base
-│   └── migration_v2_sync.sql    # Migração de sincronização
-├── .env                         # Variáveis de ambiente (local)
+│   ├── migration.sql               # Base migration
+│   └── migration_v2_sync.sql       # Sync migration
 ├── package.json
 ├── vite.config.ts
-├── tsconfig.json
-└── README.md
+└── tsconfig.json
 ```
 
 ---
 
-## Sincronização em Tempo Real
+## Real-time sync
 
-Todos os dados são sincronizados via **Supabase Realtime**. Cada store Zustand:
+All data is synced through **Supabase Realtime**. Each Zustand store:
 
-1. **Carrega** os dados do Supabase na inicialização
-2. **Assina** um canal Realtime para receber INSERT/UPDATE/DELETE instantaneamente
-3. **Atualiza** o estado local automaticamente
+1. **Loads** data from Supabase on startup
+2. **Subscribes** to a Realtime channel to receive INSERT/UPDATE/DELETE instantly
+3. **Updates** local state automatically
 
-Isso significa que alterações feitas em um computador aparecem imediatamente em todos os outros que estejam com o app aberto.
+Changes made on one computer show up immediately on every other computer with the app open.
 
 ---
 
-## Sistema de Auto-Update
+## Auto-update system
 
-O app possui atualização automática integrada via **Tauri Updater Plugin**.
+### How it works
 
-### Como funciona
+1. On startup, the app checks `latest.json` in Supabase Storage
+2. If a newer version exists, a **toast** appears in the bottom corner
+3. The user clicks **"Update now"** and the download runs with a progress bar
+4. After the download, the installer runs automatically (passive mode)
 
-1. O app verifica `latest.json` no Supabase Storage ao iniciar
-2. Se existe uma versão mais recente, um **toast** aparece no canto inferior
-3. O usuário clica em **"Atualizar agora"** e o download acontece com barra de progresso
-4. Após o download, a instalação é aplicada automaticamente (modo passivo)
-
-### Como publicar uma nova versão
+### Publishing a new version
 
 ```bash
-# 1. Atualize a versão em package.json, tauri.conf.json e updateStore.ts
-# 2. Commit e push
-git add -A && git commit -m "release: v0.5.0" && git push
+# 1. Bump the version in package.json, tauri.conf.json and updateStore.ts
+# 2. Commit and push
+git commit -am "release: v0.5.0" && git push
 
-# 3. Crie e push a tag
+# 3. Create and push the tag
 git tag v0.5.0
 git push origin v0.5.0
 ```
 
-O **GitHub Actions** cuida do resto:
-- Compila o app para Windows
-- Assina o instalador com a chave do Tauri Updater
-- Faz upload do `.exe` + assinatura para o Supabase Storage
-- Gera o `latest.json` com metadados da versão
-- Atualiza a tabela `app_version` no Supabase (trigger Realtime)
-- Cria um GitHub Release com os assets
+**GitHub Actions** handles the rest:
+- Builds the app for Windows
+- Signs the installer with the Tauri Updater key
+- Uploads the `.exe` and signature to Supabase Storage
+- Generates `latest.json` with the version metadata
+- Updates the `app_version` table in Supabase (Realtime trigger)
+- Creates a GitHub Release with the assets
 
-### GitHub Secrets necessários
+### Required GitHub secrets
 
-Configure em **Settings > Secrets and variables > Actions**:
+Configure them in **Settings > Secrets and variables > Actions**:
 
-| Secret | Descrição |
+| Secret | Description |
 |--------|-----------|
-| `TAURI_SIGNING_PRIVATE_KEY` | Conteúdo da chave privada (`~/.tauri/family-hub.key`) |
-| `VITE_SUPABASE_URL` | URL do projeto Supabase |
-| `VITE_SUPABASE_ANON_KEY` | Chave anon do Supabase |
+| `TAURI_SIGNING_PRIVATE_KEY` | Contents of the private key (`~/.tauri/family-hub.key`) |
+| `VITE_SUPABASE_URL` | Supabase project URL |
+| `VITE_SUPABASE_ANON_KEY` | Supabase anon key |
 | `SUPABASE_SERVICE_ROLE_KEY` | Service role key (Dashboard > Settings > API) |
 
 ---
 
-## Rotas
+## Routes
 
-| Rota | Página | Descrição |
+| Route | Page | Description |
 |------|--------|-----------|
-| `/` | Dashboard | Painel com widgets e resumos |
-| `/tasks` | Tasks | Tarefas Kanban + Compras + Metas |
-| `/finance` | Finance | Finanças familiares (Plano/Crédito) |
-| `/docs` | Docs | Documentos por categoria |
-| `/calendar` | CalendarView | Calendário com eventos e comentários |
-| `/menus` | MenusView | Cardápio semanal |
-| `/pets` | Pets | Pets, vacinas, histórico médico |
-| `/settings` | Settings | Configurações do sistema |
+| `/` | Dashboard | Widgets and summaries |
+| `/tasks` | Tasks | Kanban tasks + shopping + goals |
+| `/finance` | Finance | Family finance (Plan/Credit) |
+| `/docs` | Docs | Documents by category |
+| `/calendar` | CalendarView | Calendar with events and comments |
+| `/menus` | MenusView | Weekly meal plan |
+| `/pets` | Pets | Pets, vaccinations, medical history |
+| `/settings` | Settings | System settings |
 
 ---
 
-## Tabelas Supabase
+## Supabase tables
 
 ### Base (`migration.sql`)
 `tasks`, `projects`, `board_columns`, `board_cards`, `transactions`, `conversations`, `chat_messages`, `memories`, `documents`
 
-### Sincronização (`migration_v2_sync.sql`)
+### Sync (`migration_v2_sync.sql`)
 `shopping_categories`, `shopping_items`, `calendar_events`, `calendar_comments`, `goals`, `goal_milestones`, `pets`, `pet_vaccinations`, `pet_medical_records`, `meals`, `family_finance_entradas`, `family_finance_fixos`, `family_finance_creditos`, `family_finance_dividas`, `family_finance_problemas`, `family_finance_termometro`
 
-### Storage Buckets
-- `documents` — arquivos de documentos do usuário
-- `app-updates` — instaladores e metadados de atualização (público)
+### Storage buckets
+- `documents`: user document files
+- `app-updates`: installers and update metadata (public)
 
-### Auto-Update
-`app_version` — registro único com versão atual, changelog e URL de download
+### Auto-update
+`app_version`: a single row with the current version, changelog and download URL
 
 ---
 
 ## Scripts
 
 ```bash
-npm run dev          # Servidor de desenvolvimento (Vite, porta 1420)
-npm run build        # Build do frontend (TypeScript + Vite)
-npm run tauri dev    # App desktop com hot-reload
-npm run tauri build  # Build de produção (gera instalador .exe)
-npm run build:app    # Build + copia instalador para a raiz
-npm run test         # Executa testes (Vitest)
+npm run dev          # Development server (Vite, port 1420)
+npm run build        # Front-end build (TypeScript + Vite)
+npm run tauri dev    # Desktop app with hot reload
+npm run tauri build  # Production build (generates the .exe installer)
+npm run build:app    # Build and copy the installer to the project root
+npm run test         # Run tests (Vitest)
 ```
 
 ---
 
-## Licença
+## License
 
-Uso pessoal — Repositório privado.
+All rights reserved. The source is public for portfolio purposes.
