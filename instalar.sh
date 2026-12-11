@@ -24,11 +24,14 @@ cat > "$UNIDADE" <<UNI
 [Unit]
 Description=Family Hub (casa)
 After=network.target
+# Nunca desiste de subir: sem isto, 5 falhas seguidas deixariam o app fora do ar até alguém religar.
+StartLimitIntervalSec=0
 
 [Service]
 Environment=FH_PORTA=$PORTA
 ExecStart=$(command -v node) $(pwd)/servidor/servidor.mjs
-Restart=on-failure
+Restart=always
+RestartSec=3
 
 [Install]
 WantedBy=default.target

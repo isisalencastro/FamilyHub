@@ -4,7 +4,6 @@ import { deTexto } from '@/lib/datas';
 import { reais } from '@/lib/dinheiro';
 import { contasDoMes, ehAssinatura, jaCobra } from '@/lib/financas';
 import { nomeDe } from '@/lib/pessoas';
-import { usePessoaStore } from '@/stores/pessoaStore';
 import { useFamilyFinanceStore, type DividaItem, type ParcelamentoItem } from '@/stores/familyFinanceStore';
 import type { PessoaId } from '@/stores/rotinaStore';
 import { Abas, BotaoSecao, Linha, Pagina, Secao, Vazio } from '@/ui';
@@ -16,7 +15,6 @@ const Total = ({ nome, v, menor }: { nome: string; v: number; menor?: boolean })
 
 export function Financas() {
   const f = useFamilyFinanceStore();
-  const terceiro = usePessoaStore((s) => s.terceiro);
   const [aba, setAba] = useState<'plano' | 'credito'>('plano');
   const [aberta, setAberta] = useState<AbertaFinanca | null>(null);
   const c = contasDoMes(f);
@@ -24,8 +22,8 @@ export function Financas() {
 
   const linhaCredito = (i: ParcelamentoItem) => {
     const cobra = jaCobra(i.startMonth, f.currentMonth);
-    const meta = [TIPO[i.type], i.progresso, i.deTerceiros && (terceiro ? `cartão ${terceiro}` : 'de terceiros'), i.congelado && 'congelado', !cobra && `fatura em ${i.startMonth!.replace('-', '/')}`];
-    return <Linha key={i.id} titulo={i.name} meta={meta.filter(Boolean).join(', ')} feito={!!i.paid} apagada={i.congelado || !cobra}
+    const meta = [TIPO[i.type], i.progresso, !cobra && `fatura em ${i.startMonth!.replace('-', '/')}`];
+    return <Linha key={i.id} titulo={i.name} meta={meta.filter(Boolean).join(', ')} feito={!!i.paid} apagada={!cobra}
       aoMarcar={() => f.toggleCreditoPaid(i.id)} aoAbrir={() => setAberta({ tipo: 'credito', item: i })} lado={<Valor v={i.value} />} />;
   };
   const dividas = (dono: PessoaId, lista: DividaItem[], alternar: (id: string) => void) => {

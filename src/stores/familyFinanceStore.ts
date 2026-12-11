@@ -21,9 +21,7 @@ export interface ParcelamentoItem {
     name: string;
     value: number;
     type: 'debito' | 'credito' | 'parcelamento' | 'assinatura';
-    congelado: boolean;
     progresso: string;
-    deTerceiros: boolean;
     paid?: boolean;
     startMonth?: string;
 }
@@ -70,7 +68,6 @@ export interface FamilyFinanceState {
     addCredito: (item: Omit<ParcelamentoItem, 'id'>) => Promise<void>;
     updateCredito: (id: string, item: Partial<ParcelamentoItem>) => Promise<void>;
     removeCredito: (id: string) => Promise<void>;
-    toggleCongelado: (id: string) => Promise<void>;
     toggleCreditoPaid: (id: string) => Promise<void>;
 
     addDividaUser1: (item: Omit<DividaItem, 'id'>) => Promise<void>;
@@ -156,7 +153,7 @@ export const useFamilyFinanceStore = create<FamilyFinanceState>((set, get) => ({
         if (!credRes.error && credRes.data) {
             updates.creditos = credRes.data.map((c: any) => ({
                 id: c.id, name: c.name, value: parseFloat(c.value), type: c.type,
-                congelado: c.congelado, progresso: c.progresso || '', deTerceiros: c.de_terceiros,
+                progresso: c.progresso || '',
                 paid: c.paid, startMonth: c.start_month,
             }));
         }
@@ -232,7 +229,7 @@ export const useFamilyFinanceStore = create<FamilyFinanceState>((set, get) => ({
         set((s) => ({ creditos: [...s.creditos, { ...item, paid: false, id }] }));
         await banco.from('family_finance_creditos').insert({
             id, name: item.name, value: item.value, type: item.type,
-            congelado: item.congelado, progresso: item.progresso, de_terceiros: item.deTerceiros,
+            progresso: item.progresso,
             paid: false, start_month: item.startMonth || null,
         });
     },
@@ -242,9 +239,7 @@ export const useFamilyFinanceStore = create<FamilyFinanceState>((set, get) => ({
         if (item.name !== undefined) db.name = item.name;
         if (item.value !== undefined) db.value = item.value;
         if (item.type !== undefined) db.type = item.type;
-        if (item.congelado !== undefined) db.congelado = item.congelado;
         if (item.progresso !== undefined) db.progresso = item.progresso;
-        if (item.deTerceiros !== undefined) db.de_terceiros = item.deTerceiros;
         if (item.paid !== undefined) db.paid = item.paid;
         if (item.startMonth !== undefined) db.start_month = item.startMonth;
         if (Object.keys(db).length > 0) await banco.from('family_finance_creditos').update(db).eq('id', id);
@@ -252,13 +247,6 @@ export const useFamilyFinanceStore = create<FamilyFinanceState>((set, get) => ({
     removeCredito: async (id) => {
         set((s) => ({ creditos: s.creditos.filter(c => c.id !== id) }));
         await banco.from('family_finance_creditos').delete().eq('id', id);
-    },
-    toggleCongelado: async (id) => {
-        const item = get().creditos.find(c => c.id === id);
-        if (!item) return;
-        const newVal = !item.congelado;
-        set((s) => ({ creditos: s.creditos.map(c => c.id === id ? { ...c, congelado: newVal } : c) }));
-        await banco.from('family_finance_creditos').update({ congelado: newVal }).eq('id', id);
     },
     toggleCreditoPaid: async (id) => {
         const item = get().creditos.find(c => c.id === id);

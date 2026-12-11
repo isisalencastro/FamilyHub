@@ -11,7 +11,7 @@ cp casa.exemplo.json casa.json   # e ponha os nomes de vocês
 ./instalar.sh --remover   # desliga; os dados ficam
 ```
 
-O `casa.json` fica fora do git: `pessoas` são as duas da casa e `terceiro` é opcional, quem mais compra no cartão.
+O `casa.json` fica fora do git: `pessoas` são as duas da casa.
 
 Precisa do Node 22.13 ou mais novo e do Tailscale logado. No iPhone: abrir o endereço no Safari, Compartilhar,
 Adicionar à Tela de Início. Na primeira vez o aparelho pergunta quem está usando.

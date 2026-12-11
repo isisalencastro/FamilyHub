@@ -307,7 +307,7 @@ export function criarServidor(db, { dist = DIST, dados = DADOS, casa = {} } = {}
     const [, , recurso, ...resto] = url.pathname.split("/").map(decodeURIComponent);
     const eu = api.quemE(ip);
 
-    if (recurso === "eu" && req.method === "GET") return responder(200, { eu, pessoas: api.pessoas(), terceiro: casa.terceiro ?? "", versao });
+    if (recurso === "eu" && req.method === "GET") return responder(200, { eu, pessoas: api.pessoas(), versao });
     if (recurso === "eu" && req.method === "PUT") return responder(200, { eu: api.entrar(ip, (await lerJson(req)).pessoa_id) });
     if (!eu) throw new ErroApi(401, "escolha quem está usando este aparelho");
     api.visto(ip);

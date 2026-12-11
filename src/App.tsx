@@ -46,7 +46,7 @@ function ligarDados() {
 /** Trocar de tela começa do topo, não de onde a anterior estava rolada. */
 function NoTopo() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]); // com chaves: no Chrome novo scrollTo devolve uma Promise, e o React a chamaria como limpeza
   return null;
 }
 

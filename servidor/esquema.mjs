@@ -58,9 +58,9 @@ export const TABELAS = {
     id: "texto", name: "texto", value: "num", is_fixed: "bool", paid: "bool", created_at: "hora",
   }, { padrao: { value: 0, is_fixed: true, paid: false } }),
   family_finance_creditos: T("name", {
-    id: "texto", name: "texto", value: "num", type: "texto", congelado: "bool", progresso: "texto", de_terceiros: "bool",
+    id: "texto", name: "texto", value: "num", type: "texto", progresso: "texto",
     paid: "bool", start_month: "texto", created_at: "hora",
-  }, { padrao: { value: 0, type: "parcelamento", congelado: false, progresso: "", de_terceiros: false, paid: false } }),
+  }, { padrao: { value: 0, type: "parcelamento", progresso: "", paid: false } }),
   family_finance_dividas: T("name", {
     id: "texto", name: "texto", total: "num", descricao: "texto", owner: "texto", paid: "bool", created_at: "hora",
   }, { padrao: { total: 0, descricao: "", owner: "user1", paid: false } }),

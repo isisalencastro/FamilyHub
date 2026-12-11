@@ -10,9 +10,9 @@ export const ehAssinatura = (c: ParcelamentoItem) => c.type === 'assinatura';
 
 const soma = (valores: number[]) => valores.reduce((a, b) => a + b, 0);
 
-/** As contas do mês. Congelado e fatura que ainda não começou não entram. */
+/** As contas do mês. Fatura que ainda não começou não entra. */
 export function contasDoMes(f: Pick<FamilyFinanceState, 'entradas' | 'fixoMensal' | 'creditos' | 'problemas' | 'currentMonth'>) {
-  const cobrados = f.creditos.filter((c) => !c.congelado && jaCobra(c.startMonth, f.currentMonth));
+  const cobrados = f.creditos.filter((c) => jaCobra(c.startMonth, f.currentMonth));
   const renda = soma(f.entradas.map((e) => e.value));
   const fixo = soma(f.fixoMensal.map((x) => x.value));
   const parcelas = soma(cobrados.filter((c) => !ehAssinatura(c)).map((c) => c.value));

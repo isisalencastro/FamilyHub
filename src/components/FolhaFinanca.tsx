@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { escreverValor, lerValor } from '@/lib/dinheiro';
 import { useFamilyFinanceStore, type DividaItem, type Entrada, type FixoItem, type ParcelamentoItem, type ProblemaItem } from '@/stores/familyFinanceStore';
 import { nomeDe } from '@/lib/pessoas';
-import { usePessoaStore } from '@/stores/pessoaStore';
 import type { PessoaId } from '@/stores/rotinaStore';
 import { Campo, Chave, Escolha, Folha } from '@/ui';
 
@@ -50,18 +49,15 @@ function mesQueVem() {
 }
 
 function Credito({ item, novo = 'assinatura', fechar }: { item?: ParcelamentoItem; novo?: ParcelamentoItem['type']; fechar: () => void }) {
-  const terceiro = usePessoaStore((s) => s.terceiro);
   const { addCredito, updateCredito, removeCredito } = useFamilyFinanceStore();
   const [nome, setNome] = useState(item?.name ?? '');
   const [valor, setValor] = useState(escreverValor(item?.value));
   const [inicio, setInicio] = useState(item ? inverter(item.startMonth ?? '') : mesQueVem());
   const [tipo, setTipo] = useState<ParcelamentoItem['type']>(item?.type ?? novo);
   const [progresso, setProgresso] = useState(item?.progresso ?? '');
-  const [congelado, setCongelado] = useState(item?.congelado ?? false);
-  const [deTerceiros, setDeTerceiros] = useState(item?.deTerceiros ?? false);
   const mesCerto = !inicio || /^\d{4}-(0[1-9]|1[0-2])$/.test(inicio);
   const salvar = () => {
-    const dados = { name: nome.trim(), value: lerValor(valor)!, type: tipo, congelado, progresso: progresso.trim(), deTerceiros, startMonth: inverter(inicio) };
+    const dados = { name: nome.trim(), value: lerValor(valor)!, type: tipo, progresso: progresso.trim(), startMonth: inverter(inicio) };
     return item ? updateCredito(item.id, dados) : addCredito(dados);
   };
   return (
@@ -73,8 +69,6 @@ function Credito({ item, novo = 'assinatura', fechar }: { item?: ParcelamentoIte
         { valor: 'credito', nome: 'Crédito recorrente' }, { valor: 'debito', nome: 'Débito' }]} />
       <Campo rotulo="Mês da primeira cobrança" type="month" valor={inicio} aoTrocar={setInicio} placeholder="2026-12" />
       <Campo rotulo="Progresso (se tiver)" valor={progresso} aoTrocar={setProgresso} placeholder="3/6" />
-      <Chave rotulo="Congelado" dica="Fica na lista, mas não entra nas contas." valor={congelado} aoTrocar={setCongelado} />
-      <Chave rotulo={terceiro ? `De terceiros (${terceiro})` : 'De terceiros'} dica={`Compra no cartão feita para ${terceiro || 'outra pessoa'}.`} valor={deTerceiros} aoTrocar={setDeTerceiros} />
     </Folha>
   );
 }
