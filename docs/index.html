@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FamilyHub: the house, in one place</title>
+  <meta name="description" content="Tasks, routines, shopping, bills, calendar, pets and documents for the whole house, on a server of your own. Try it in the browser.">
+  <link rel="canonical" href="https://isisalencastro.github.io/FamilyHub/">
+  <link rel="alternate" hreflang="en" href="https://isisalencastro.github.io/FamilyHub/">
+  <link rel="alternate" hreflang="pt-BR" href="https://isisalencastro.github.io/FamilyHub/pt.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FamilyHub: the house, in one place">
+  <meta property="og:description" content="Tasks, routines, shopping, bills, calendar, pets and documents for the whole house, on a server of your own. Try it in the browser.">
+  <meta property="og:url" content="https://isisalencastro.github.io/FamilyHub/">
+  <meta property="og:image" content="https://isisalencastro.github.io/FamilyHub/img/cover-en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="outfit.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <strong>FamilyHub</strong>
+    <nav><a href="pt.html" hreflang="pt-BR" lang="pt-BR">Português</a><a href="https://github.com/isisalencastro/FamilyHub">GitHub</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>The house,<br>in one place.</h1>
+      <div>
+        <p>Tasks, routines, shopping, bills, calendar, pets and documents, on a server of your own.</p>
+        <p class="links"><a class="button" href="#demo">Try it below</a><a class="button line" href="https://github.com/isisalencastro/FamilyHub">See the code</a></p>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="say">
+        <h2>Tick something on Ana’s phone. Watch Bia’s.</h2>
+        <p>Two copies of the real app, with an invented family. Every change appears on the other screen, as it does at home. The interface is in Portuguese, and nothing you do here is saved.</p>
+      </div>
+      <figure>
+        <figcaption>Ana’s phone</figcaption>
+        <div class="phone"><iframe src="demo/index.html?eu=user2" title="Ana’s phone" loading="lazy"></iframe></div>
+      </figure>
+      <figure>
+        <figcaption>Bia’s phone</figcaption>
+        <div class="phone"><iframe src="demo/index.html?eu=user1" title="Bia’s phone" loading="lazy"></iframe></div>
+      </figure>
+    </section>
+
+    <section class="wide">
+      <h2>What fits in it</h2>
+      <dl>
+      <div><dt>Today</dt><dd>Everything the day asks for, in order: tasks, routines, events and what is late.</dd></div>
+      <div><dt>Routines</dt><dd>What comes back every day, week or month, and whose turn it is.</dd></div>
+      <div><dt>Shopping</dt><dd>One list that both people tick at the market.</dd></div>
+      <div><dt>Bills</dt><dd>Income, fixed costs and installments, with what is left. The month turns by itself.</dd></div>
+      <div><dt>Calendar</dt><dd>Appointments of each person and of the house.</dd></div>
+      <div><dt>Pets, goals and documents</dt><dd>Vaccines, plans with steps, home improvements and the papers nobody finds.</dd></div>
+      </dl>
+    </section>
+
+    <section class="home">
+      <h2>Your data has an address: yours.</h2>
+      <ul>
+      <li>One Node server on a Linux computer at home, with no npm packages installed on the server side.</li>
+      <li>SQLite and plain files in one folder. A copy of the database per day, for the last 14 days.</li>
+      <li>Tailscale, a private network between your own devices, brings it to the phone. Nothing is open to the internet.</li>
+      <li>There is no password: whoever is in that private network can use the app. Keep it to people you trust.</li>
+      </ul>
+    </section>
+
+    <section class="wide">
+      <h2>Smaller, on purpose</h2>
+      <p class="intro">The first version was a Windows program with a cloud database. In December 2026 it was rebuilt to run on a server at home and open on any phone.</p>
+      <table>
+        <thead><tr><td></td><th scope="col">Before</th><th scope="col">Now</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Where it opens</th><td>Windows computers</td><td>Any phone or computer in the house</td></tr>
+        <tr><th scope="row">Where the data lives</th><td>Supabase, in the cloud</td><td>SQLite, on the server at home</td></tr>
+        <tr><th scope="row">Updates</th><td>An installer for each version</td><td>Reopen the app</td></tr>
+        <tr><th scope="row">Left out</th><td colspan="2">News, weather and weekly menu</td></tr>
+        <tr><th scope="row">Came in</th><td colspan="2">Routines, home improvements, history of who did what</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="wide">
+      <h2>Put it in your house</h2>
+      <p class="intro">You need a Linux computer with Node.js 22.13 or newer, and Tailscale signed in.</p>
+      <pre tabindex="0"><code>git clone https://github.com/isisalencastro/FamilyHub.git
+cd FamilyHub
+cp casa.exemplo.json casa.json   # the names of the two people
+./instalar.sh</code></pre>
+      <p>On the iPhone, open the address in Safari and choose Share, then Add to Home Screen. <a href="https://github.com/isisalencastro/FamilyHub#install">Full instructions</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <img src="img/isis.png" alt="" width="130" height="124">
+    <p><strong>Made by Isis Alencastro</strong><br><a href="https://isisalencastro.site/">See my other projects</a></p>
+  </footer>
+</body>
+</html>

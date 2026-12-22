@@ -2,6 +2,10 @@
 
 A household app that runs on your own server: tasks, routines, shopping, finances, calendar, pets, goals, home improvements and documents. It opens on the phone and the computer, only inside your private [Tailscale](https://tailscale.com) network.
 
+**[See the page and try it in the browser](https://isisalencastro.github.io/FamilyHub/)** (invented family, nothing to install)
+
+![Two screens of the app: the day of the house, and the bills of the month](docs/img/cover-en.png)
+
 The interface is in Portuguese.
 
 ## How it works
@@ -53,4 +57,5 @@ npm install
 npm run servidor   # API on port 7480 (FH_PORTA and FH_DADOS change the port and the folder)
 npm run dev        # app at http://localhost:1420
 npm test
+npm run demo       # rebuilds the browser demo in docs/demo
 ```
