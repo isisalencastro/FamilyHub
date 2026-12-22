@@ -1,40 +1,56 @@
-# Family Hub
+# FamilyHub
 
-O app da casa: o que fazer hoje, rotinas, compras, finanças, agenda, pets, metas, melhorias e documentos. Roda no
-servidor de casa e abre no iPhone e no computador, só dentro do Tailscale.
+A household app that runs on your own server: tasks, routines, shopping, finances, calendar, pets, goals, home improvements and documents. It opens on the phone and the computer, only inside your private [Tailscale](https://tailscale.com) network.
 
-## Ligar
+The interface is in Portuguese.
 
-```bash
-cp casa.exemplo.json casa.json   # e ponha os nomes de vocês
-./instalar.sh             # compila, cria o serviço e publica em https://<servidor>:7480
-./instalar.sh --remover   # desliga; os dados ficam
+## How it works
+
+```
+React PWA (phone, computer)
+      │  HTTPS inside the tailnet
+      ▼
+tailscale serve ──▶ Node server on 127.0.0.1 ──▶ SQLite + files on disk
+      ▲                     │
+      └── live updates ─────┘  (Server-Sent Events)
 ```
 
-O `casa.json` fica fora do git: `pessoas` são as duas da casa.
+- **Server** (`servidor/`): Node.js with no npm dependencies. `esquema.mjs` defines the tables, and `servidor.mjs` has the API, files and live updates.
+- **App** (`src/`): React, TypeScript, Vite and Zustand. `stores/` holds each area, `pages/` the screens, and `lib/` the date and finance rules.
+- **Data** in `~/.local/share/familyhub`: the database, the documents and one database copy per day (the last 14).
 
-Precisa do Node 22.13 ou mais novo e do Tailscale logado. No iPhone: abrir o endereço no Safari, Compartilhar,
-Adicionar à Tela de Início. Na primeira vez o aparelho pergunta quem está usando.
+## Decisions
 
-## Como é feito
+- **Data stays at home.** The server only listens on `127.0.0.1`, and Tailscale is what publishes it.
+- **There is no password.** Anyone in your tailnet can use the app, so keep the tailnet to people you trust.
+- **The API is strict.** It only accepts known tables and columns, refuses edits without a filter and writes from other origins, and saves a list completely or not at all.
+- **Tests run against a real database**, covering permissions, month rollover, backups and live updates.
 
-- `servidor/`: Node sem dependências. `esquema.mjs` tem as tabelas, `servidor.mjs` a API, os arquivos e o tempo real (SSE).
-- `src/`: React, Vite, zustand. `lib/banco.ts` fala com o servidor, `stores/` guarda cada área, `pages/` são as telas,
-  `ui/` as peças comuns, `lib/hoje.ts` monta o dia e `lib/financas.ts` faz as contas do mês.
-- Dados em `~/.local/share/familyhub`: `casa.db`, `arquivos/` (documentos) e `copias/` (uma cópia do banco por dia, as 14
-  últimas).
-- Backup fora do PC: `servidor/drive.sh --ligar REMOTO:pasta` copia o banco e os documentos para o Google Drive todo dia às
-  3h30, pelo rclone. Para voltar de um backup: desligue o serviço, ponha a cópia escolhida em `casa.db` e os documentos em
-  `arquivos/`, apague `casa.db-wal` e `casa.db-shm` se existirem, e ligue de novo.
+## Install
 
-O servidor escuta só em 127.0.0.1. Quem publica é o `tailscale serve`, e o IP do aparelho no tailnet diz de quem ele é.
-Não há senha: quem está no tailnet entra.
+You need Node.js 22.13 or newer, and Tailscale signed in, on a Linux machine with systemd.
 
-## Mexer
+```bash
+cp casa.exemplo.json casa.json   # the names of the two people in the house
+./instalar.sh                    # builds, creates the service, publishes at https://<server>:7480
+./instalar.sh --remover          # turns it off; the data stays
+```
+
+On an iPhone, open the address in Safari and choose Share → Add to Home Screen.
+
+Optional off-site backup to Google Drive through rclone, every day at 3:30:
+
+```bash
+servidor/drive.sh --ligar REMOTE:folder
+```
+
+To restore, stop the service, put the chosen copy in place of `casa.db` and the documents in `arquivos/`, delete `casa.db-wal` and `casa.db-shm` if they exist, and start it again.
+
+## Development
 
 ```bash
 npm install
-npm run servidor   # a API, na porta 7480 (FH_PORTA e FH_DADOS mudam a porta e a pasta)
-npm run dev        # o app, em http://localhost:1420
+npm run servidor   # API on port 7480 (FH_PORTA and FH_DADOS change the port and the folder)
+npm run dev        # app at http://localhost:1420
 npm test
 ```
